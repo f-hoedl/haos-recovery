@@ -1,0 +1,15 @@
+{
+  "name": "f-hoedl-public",
+  "owner": {
+    "name": "Florian Hödl",
+    "url": "https://hoedl.co"
+  },
+  "description": "Florian Hödl's publicly shared Claude Code skills.",
+  "plugins": [
+    {
+      "name": "haos-recovery",
+      "source": "./plugins/haos-recovery",
+      "description": "Recover a Home Assistant OS box that boots but serves nothing after a power cut: host-vs-container triage from port scans, root shell via developer SSH on 22222 without a keyboard, breaking the docker-failure boot loop, and repairing corrupted containerd metadata — without reflashing or restoring a backup."
+    }
+  ]
+}

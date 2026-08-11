@@ -28,15 +28,51 @@ data loss.
 
 ## Install
 
-Clone anywhere and point Claude Code at it, or drop the skill directly:
+This repo is a **Claude Code plugin marketplace**, so the skill installs in two
+commands and stays updatable via git.
+
+```bash
+claude plugin marketplace add f-hoedl/haos-recovery
+claude plugin install haos-recovery@f-hoedl-public
+```
+
+Or from inside an interactive Claude Code session:
+
+```
+/plugin marketplace add f-hoedl/haos-recovery
+/plugin install haos-recovery@f-hoedl-public
+```
+
+Manage it like any other plugin:
+
+```bash
+claude plugin list
+claude plugin disable haos-recovery@f-hoedl-public   # stays on disk, costs no context
+claude plugin enable haos-recovery@f-hoedl-public
+claude plugin marketplace update f-hoedl-public      # pull newer versions
+```
+
+Only **enabled** plugins load their `SKILL.md` into the model's context — a
+disabled one is free.
+
+### Without the plugin system
+
+If you'd rather just drop the file in:
 
 ```bash
 git clone https://github.com/f-hoedl/haos-recovery.git
-cp -r haos-recovery/skills/haos-recovery ~/.claude/skills/
+cp -r haos-recovery/plugins/haos-recovery/skills/haos-recovery ~/.claude/skills/
 ```
 
-It also carries a `.claude-plugin/plugin.json`, so it can be consumed as a
-plugin from a marketplace catalogue.
+### Repo layout
+
+```
+.claude-plugin/
+  marketplace.json                       # catalogue (marketplace name: f-hoedl-public)
+plugins/haos-recovery/
+  .claude-plugin/plugin.json             # plugin manifest
+  skills/haos-recovery/SKILL.md          # the skill itself
+```
 
 ## Scope and honesty
 
