@@ -1,0 +1,11 @@
+{
+  "name": "haos-recovery",
+  "description": "Recover a Home Assistant OS box that boots but serves nothing after a power cut: root shell via developer SSH on 22222 without a keyboard, breaking the docker-failure reboot loop, and repairing corrupted containerd metadata — without reflashing or restoring a backup.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Florian Hödl",
+    "url": "https://hoedl.co"
+  },
+  "homepage": "https://hoedl.co",
+  "license": "MIT"
+}
